@@ -3,7 +3,8 @@
     import { terminal } from "#lib/stores/terminal.ts";
     import ViewTitle from "../Terminal/ViewTitle.svelte";
     import WikiEntryDetail from "./WikiEntryDetail.svelte";
-    import { availableUniverses,
+    import {
+        availableUniverses,
         availableWikiLanguages,
         categories,
         categoryIconMap,
@@ -11,7 +12,8 @@
         getEntry,
         getLanguageForUniverse,
         truncateQueryForDisplay,
-        visibleWikiEntries } from "#lib";
+        visibleWikiEntries
+    } from "#lib";
 
     let wiki = $derived( $terminal.wiki );
     let searchActive = $derived( $terminal.searchActive );

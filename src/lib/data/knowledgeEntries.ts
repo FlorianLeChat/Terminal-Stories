@@ -11,5 +11,6 @@ const knowledgeModules = import.meta.glob<KnowledgeBase>( "./knowledge/*.json", 
  * @author Claude
  */
 export const knowledgeEntries: KnowledgeEntry[] = Object.values( knowledgeModules ).flatMap( ( base ) =>
-    base.entries.map( ( entry ) => ( { ...entry, universe: entry.universe ?? base.universe, storyId: entry.storyId ?? base.storyId } ) )
-);
+{
+    return base.entries.map( ( entry ) => ( { ...entry, universe: entry.universe ?? base.universe, storyId: entry.storyId ?? base.storyId } ) );
+} );
