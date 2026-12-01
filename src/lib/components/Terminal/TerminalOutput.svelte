@@ -512,14 +512,18 @@
         discarded: "text-terminal-dim line-through cursor-default"
     };
 
-    $effect( () =>
+    /**
+     * Attachment set on the first choice of the live list only: focus lands on
+     * it as soon as the list becomes pickable, with the button guaranteed to
+     * be in the DOM and without depending on the order effects run in.
+     *
+     * @param node - The first choice button of the live list.
+     * @author Claude
+     */
+    const focusChoice = ( node: HTMLButtonElement ) =>
     {
-        const key = liveChoicesKey;
-        if ( key === null || !container ) return;
-
-        const firstChoice = container.querySelector<HTMLButtonElement>( `[data-choice-list="${ key }"] button` );
-        firstChoice?.focus( { preventScroll: true } );
-    } );
+        node.focus( { preventScroll: true } );
+    };
 
     $effect( () =>
     {
@@ -545,8 +549,8 @@
             {@const isLive = block.key === liveChoicesKey}
             {@const pickedIndex = chosenIndexByBlock[ block.key ]}
 
-            <ol class="my-1" data-choice-list={block.key}>
-                {#each block.lines as line ( line.id )}
+            <ol class="my-1">
+                {#each block.lines as line, index ( line.id )}
                     {@const state = choiceState( line, isLive, pickedIndex )}
                     {@const stateLabel = state === "chosen" ? m.choice_state_chosen( {}, { locale } ) : state === "discarded" ? m.choice_state_discarded( {}, { locale } ) : ""}
 
@@ -558,6 +562,7 @@
                             aria-disabled={isLive ? undefined : "true"}
                             tabindex={isLive ? undefined : -1}
                             onclick={() => handleChoiceClick( line, isLive )}
+                            {@attach isLive && index === 0 ? focusChoice : undefined}
                         >
                             <span class="w-[2ch] shrink-0" aria-hidden="true">{state === "chosen" ? "▸" : ""}</span>
                             <span class="choice-key shrink-0">[{line.choiceIndex}]&nbsp;</span>
