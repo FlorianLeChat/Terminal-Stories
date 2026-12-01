@@ -5,16 +5,16 @@ import type { StoryFile } from "#lib/types/story.ts";
  * storage). The UI maps each code to a translatable Paraglide message; no
  * user-facing sentence is ever carried by these codes.
  */
-export type CustomStoryErrorCode
-    = | "invalid_json"
-      | "not_object"
-      | "no_scenes"
-      | "no_scene_ids"
-      | "no_ending"
-      | "too_large"
-      | "quota_exceeded"
-      | "not_found"
-      | "unknown";
+export type CustomStoryErrorCode =
+  | "invalid_json"
+  | "not_object"
+  | "no_scenes"
+  | "no_scene_ids"
+  | "no_ending"
+  | "too_large"
+  | "quota_exceeded"
+  | "not_found"
+  | "unknown";
 
 /**
  * A user-created (or forked/imported) story persisted in the browser's

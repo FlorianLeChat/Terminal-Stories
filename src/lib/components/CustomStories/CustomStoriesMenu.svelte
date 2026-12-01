@@ -5,12 +5,14 @@
     import { terminal } from "#lib/stores/terminal.ts";
     import ViewTitle from "../Terminal/ViewTitle.svelte";
     import ConfirmDialog from "../Terminal/ConfirmDialog.svelte";
-    import { customStoryErrorMessage,
+    import {
+        customStoryErrorMessage,
         deleteCustomStory,
         exportCustomStory,
         importCustomStory,
         listCustomStories,
-        storiesMeta } from "#lib";
+        storiesMeta
+    } from "#lib";
 
     interface Props {
         /** Creates a blank custom story and opens it in the editor. */

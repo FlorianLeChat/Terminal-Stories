@@ -1,6 +1,7 @@
 import { writable, get } from "svelte/store";
 import * as m from "#lib/locales/messages.js";
-import type { AchievementContext,
+import type {
+    AchievementContext,
     AchievementId,
     AiGenerationParams,
     AiStatus,
@@ -16,8 +17,10 @@ import type { AchievementContext,
     StoryFilters,
     StoryInfoDetails,
     StoryStats,
-    WikiState } from "#lib";
-import { aiErrorMessage,
+    WikiState
+} from "#lib";
+import {
+    aiErrorMessage,
     availableGenres,
     playAchievement,
     playEnding,
@@ -57,18 +60,19 @@ import { aiErrorMessage,
     saveProgress,
     storiesMeta,
     totalStoriesCount,
-    visibleWikiEntries } from "#lib";
+    visibleWikiEntries
+} from "#lib";
 
-export type TerminalView
-    = | "boot"
-      | "menu"
-      | "story-info"
-      | "story"
-      | "wiki"
-      | "ai-setup"
-      | "achievements"
-      | "custom-stories"
-      | "editor";
+export type TerminalView =
+  | "boot"
+  | "menu"
+  | "story-info"
+  | "story"
+  | "wiki"
+  | "ai-setup"
+  | "achievements"
+  | "custom-stories"
+  | "editor";
 
 interface TerminalStore {
     /** View currently rendered by the terminal. */
