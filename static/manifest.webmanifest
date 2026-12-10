@@ -1,7 +1,8 @@
 {
     "name": "Terminal Stories",
+    "scope": "./",
     "display": "standalone",
-    "start_url": "/",
+    "start_url": "./",
     "short_name": "Terminal Stories",
     "description": "🎭 A terminal-style website where you can read, explore, and play interactive stories created by humans and AI.",
     "theme_color": "#00ff46",
