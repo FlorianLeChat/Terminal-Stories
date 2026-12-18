@@ -1,6 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="4" fill="#050e05"/>
-  <rect x="2" y="2" width="28" height="28" rx="3" fill="#0a0f0a" stroke="#00ff46" stroke-width="1"/>
-  <text x="5" y="22" font-family="monospace" font-size="16" font-weight="bold" fill="#00ff46">&gt;_</text>
-  <text x="14" y="13" font-family="monospace" font-size="12" font-weight="bold" fill="#00ff46">TS</text>
+  <style>
+    .tile { fill: #ffffff; }
+    .mid { fill: #0a7a2a; }
+    .bright { fill: #0f9a36; }
+
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #050e05; }
+      .mid { fill: #00a82f; }
+      .bright { fill: #00ff46; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" class="tile"/>
+  <rect x="5.5" y="7" width="21" height="18" rx="2.5" class="mid"/>
+  <circle cx="8" cy="8.75" r="0.75" class="tile"/>
+  <circle cx="10.2" cy="8.75" r="0.75" class="tile"/>
+  <circle cx="12.4" cy="8.75" r="0.75" class="tile"/>
+  <rect x="7" y="10.5" width="18" height="13" rx="1.2" class="tile"/>
+  <path d="M9 12.6 L12 14.4 L9 16.2 L9 15.1 L10.4 14.4 L9 13.7 Z" class="bright"/>
+  <rect x="13.2" y="13.8" width="8.6" height="1.2" rx="0.6" class="bright"/>
+  <rect x="9" y="18" width="13" height="1.2" rx="0.6" class="bright"/>
+  <rect x="9" y="20.6" width="8.4" height="1.2" rx="0.6" class="bright"/>
+  <rect x="18.2" y="20.3" width="1.8" height="1.8" class="bright"/>
 </svg>
