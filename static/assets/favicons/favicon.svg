@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <style>
+    .dark { display: none; }
+
+    @media (prefers-color-scheme: dark) {
+      .light { display: none; }
+      .dark { display: inline; }
+    }
+  </style>
+  <defs><clipPath id="tile"><rect width="128" height="128" rx="28"/></clipPath></defs>
+  <defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d3f9d8"/><stop offset="1" stop-color="#fff3bf"/></linearGradient></defs>
+  <g clip-path="url(#tile)">
+  <rect class="light" width="128" height="128" fill="url(#bg)"/>
+  <rect class="dark" width="128" height="128" fill="#050e05"/>
+  <g stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff">
+    <path d="M90 96 L100 96 L100 116 L95 111 L90 116 Z"/>
+    <path d="M64 38 Q44 28 12 32 L12 104 Q44 100 64 110 Q84 100 116 104 L116 32 Q84 28 64 38 Z"/>
+    <path d="M64 34 Q46 22 18 26 L18 96 Q46 92 64 104 Z"/>
+    <path d="M64 34 Q82 22 110 26 L110 96 Q82 92 64 104 Z"/>
+  </g>
+  <g stroke="#050e05" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke">
+    <path d="M90 96 L100 96 L100 116 L95 111 L90 116 Z" fill="#ff6b6b"/>
+    <path d="M64 38 Q44 28 12 32 L12 104 Q44 100 64 110 Q84 100 116 104 L116 32 Q84 28 64 38 Z" fill="#0ca678"/>
+    <path d="M64 34 Q46 22 18 26 L18 96 Q46 92 64 104 Z" fill="#0b1f0f"/>
+    <path d="M64 34 Q82 22 110 26 L110 96 Q82 92 64 104 Z" fill="#0b1f0f"/>
+  </g>
+  <g>
+    <path d="M26 36 L33 41 L26 46 L26 43.5 L29.5 41 L26 38.5 Z" fill="#00ff46"/>
+    <rect x="36" y="39" width="20" height="4" rx="2" fill="#00ff46"/>
+    <rect x="26" y="52" width="30" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="26" y="61" width="26" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="26" y="70" width="30" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="26" y="79" width="18" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="72" y="39" width="28" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="72" y="48" width="22" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <path d="M72 60 L79 65 L72 70 L72 67.5 L75.5 65 L72 62.5 Z" fill="#00ff46"/>
+    <rect x="82" y="63" width="14" height="4" rx="2" fill="#00ff46"/>
+    <rect x="72" y="76" width="7" height="9" fill="#00ff46"/>
+    <path d="M64 34 L64 104" stroke="#0ca678" stroke-width="2"/>
+  </g>
+  </g>
+</svg>

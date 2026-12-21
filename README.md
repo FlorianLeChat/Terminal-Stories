@@ -1,4 +1,4 @@
-# 🎭 Terminal Stories
+# 📖 Terminal Stories
 
 ![HTML](.gitlab/badges/html.svg)
 ![CSS](.gitlab/badges/css.svg)

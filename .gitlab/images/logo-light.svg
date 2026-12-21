@@ -1,13 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMin meet" fill="none">
-  <rect width="32" height="32" rx="7" fill="#ffffff"/>
-  <rect x="5.5" y="7" width="21" height="18" rx="2.5" fill="#0a7a2a"/>
-  <circle cx="8" cy="8.75" r="0.75" fill="#ffffff"/>
-  <circle cx="10.2" cy="8.75" r="0.75" fill="#ffffff"/>
-  <circle cx="12.4" cy="8.75" r="0.75" fill="#ffffff"/>
-  <rect x="7" y="10.5" width="18" height="13" rx="1.2" fill="#ffffff"/>
-  <path d="M9 12.6 L12 14.4 L9 16.2 L9 15.1 L10.4 14.4 L9 13.7 Z" fill="#0f9a36"/>
-  <rect x="13.2" y="13.8" width="8.6" height="1.2" rx="0.6" fill="#0f9a36"/>
-  <rect x="9" y="18" width="13" height="1.2" rx="0.6" fill="#0f9a36"/>
-  <rect x="9" y="20.6" width="8.4" height="1.2" rx="0.6" fill="#0f9a36"/>
-  <rect x="18.2" y="20.3" width="1.8" height="1.8" fill="#0f9a36"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d3f9d8"/><stop offset="1" stop-color="#fff3bf"/></linearGradient></defs>
+  <rect width="128" height="128" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff">
+    <path d="M90 96 L100 96 L100 116 L95 111 L90 116 Z"/>
+    <path d="M64 38 Q44 28 12 32 L12 104 Q44 100 64 110 Q84 100 116 104 L116 32 Q84 28 64 38 Z"/>
+    <path d="M64 34 Q46 22 18 26 L18 96 Q46 92 64 104 Z"/>
+    <path d="M64 34 Q82 22 110 26 L110 96 Q82 92 64 104 Z"/>
+  </g>
+  <g stroke="#050e05" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke">
+    <path d="M90 96 L100 96 L100 116 L95 111 L90 116 Z" fill="#ff6b6b"/>
+    <path d="M64 38 Q44 28 12 32 L12 104 Q44 100 64 110 Q84 100 116 104 L116 32 Q84 28 64 38 Z" fill="#0ca678"/>
+    <path d="M64 34 Q46 22 18 26 L18 96 Q46 92 64 104 Z" fill="#0b1f0f"/>
+    <path d="M64 34 Q82 22 110 26 L110 96 Q82 92 64 104 Z" fill="#0b1f0f"/>
+  </g>
+  <g>
+    <path d="M26 36 L33 41 L26 46 L26 43.5 L29.5 41 L26 38.5 Z" fill="#00ff46"/>
+    <rect x="36" y="39" width="20" height="4" rx="2" fill="#00ff46"/>
+    <rect x="26" y="52" width="30" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="26" y="61" width="26" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="26" y="70" width="30" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="26" y="79" width="18" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="72" y="39" width="28" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <rect x="72" y="48" width="22" height="3.5" rx="1.75" fill="#2f9e44"/>
+    <path d="M72 60 L79 65 L72 70 L72 67.5 L75.5 65 L72 62.5 Z" fill="#00ff46"/>
+    <rect x="82" y="63" width="14" height="4" rx="2" fill="#00ff46"/>
+    <rect x="72" y="76" width="7" height="9" fill="#00ff46"/>
+    <path d="M64 34 L64 104" stroke="#0ca678" stroke-width="2"/>
+  </g>
 </svg>

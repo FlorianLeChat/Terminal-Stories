@@ -9,7 +9,7 @@
     "background_color": "#050e05",
     "icons": [
         {
-            "src": "assets/favicon.svg",
+            "src": "assets/favicons/favicon.svg",
             "type": "image/svg+xml",
             "sizes": "any"
         },
