@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { gotoMenu, openAiGenerator } from "./utilities/fixtures";
-import { MOCK_MODEL, MOCK_STORY, mockGenerationError, mockGenerationPending, mockGenerationSuccess, mockModelsRefused, mockModelsSuccess, unlockGenerator } from "./utilities/aiMocks";
+import { MOCK_MODEL, MOCK_STORY, mockGenerationError, mockGenerationPending, mockGenerationStream, mockGenerationSuccess, mockModelsRefused, mockModelsSuccess, unlockGenerator } from "./utilities/aiMocks";
 
 test.describe( "AI story generator", () =>
 {
@@ -98,6 +98,17 @@ test.describe( "AI story generator", () =>
 
         await expect( page.getByText( "ERROR : API error (code 500). Try again later." ) ).toBeVisible();
         await expect( page.getByText( "AI GENERATOR" ) ).toBeVisible();
+
+        // A refusal and a cut story answer 200: only the stop reason tells them apart.
+        const partialStory = JSON.stringify( MOCK_STORY ).slice( 0, 80 );
+
+        await mockGenerationStream( page, partialStory, "refusal" );
+        await page.getByRole( "button", { name: "Generate story" } ).click();
+        await expect( page.getByText( /^ERROR : Anthropic's safety filter stopped this story/ ) ).toBeVisible();
+
+        await mockGenerationStream( page, partialStory, "max_tokens" );
+        await page.getByRole( "button", { name: "Generate story" } ).click();
+        await expect( page.getByText( /^ERROR : The story was too long and got cut off/ ) ).toBeVisible();
     } );
 
     test( "cancels a generation in flight", async ( { page } ) =>

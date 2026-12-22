@@ -8,12 +8,25 @@ const MODELS_URL = "https://api.anthropic.com/v1/models?limit=1000";
 const API_VERSION = "2023-06-01";
 
 /**
- * Output token ceiling: a branching story of ~10-15 scenes fits well under it,
- * and a non-streaming request of this size stays within the HTTP timeout.
+ * Output token ceiling. The model's thinking counts toward it as well as the
+ * story, so it leaves room for both on the longest stories the form allows. A
+ * request of this size has to be streamed to stay within the HTTP timeout.
  *
  * @author Claude
  */
-const MAX_TOKENS = 16000;
+const MAX_TOKENS = 64000;
+
+/**
+ * HTTP status matching each error type the API can send inside a stream, once
+ * the response itself has already answered 200.
+ *
+ * @author Claude
+ */
+const STREAM_ERROR_STATUS: Record<string, number> = {
+    api_error: 500,
+    overloaded_error: 529,
+    rate_limit_error: 429
+};
 
 /**
  * Builds the system prompt describing the exact story schema the model must
@@ -60,7 +73,8 @@ const buildSystemPrompt = (): string =>
         "- Provide several distinct endings (good/bad/neutral) reachable from the start.",
         "- `action` is the player's gesture; `consequence` is what immediately follows. Keep both short.",
         "- Write ALL player-facing text (title, narration, choices, names...) in the requested language.",
-        "- Make it atmospheric and coherent; avoid dead ends that are not flagged as endings."
+        "- Make it atmospheric and coherent; avoid dead ends that are not flagged as endings.",
+        "- Do not set yourself a word or line target for a scene's `text`. Let each scene run as long as its setting, action and dialogue need: the player only sees what you write, so any detail you leave out is lost to them."
     ].join( "\n" );
 };
 
@@ -176,10 +190,51 @@ export const listModels = async ( settings: AiSettings ): Promise<AiModelOption[
     return sorted.map( ( entry ) => ( { id: entry.id, label: entry.display_name ?? entry.id } ) );
 };
 
-/** Minimal shape of the Messages API response we rely on. */
-interface MessagesResponse {
-    content?: { type: string; text?: string }[];
+/** Minimal shape of the Messages API stream events we rely on. */
+interface StreamEvent {
+    type: string;
+    delta?: { type?: string; text?: string; stop_reason?: string | null };
+    error?: { type?: string };
 }
+
+/** What a finished stream amounts to: its whole text and why it stopped. */
+interface StreamResult {
+    text: string;
+    stopReason: string | null;
+}
+
+/**
+ * Assembles the server-sent events of a finished Messages API stream. Event
+ * types that carry neither text nor a stop reason (pings, thinking, unknown
+ * ones) are skipped, as the API may add new ones.
+ *
+ * @param body - The complete body of the streamed response.
+ * @returns The concatenated text and the stop reason.
+ * @throws {AiError} With an {@link AiErrorCode} when the stream carries an error event.
+ * @author Claude
+ */
+const readStream = ( body: string ): StreamResult =>
+{
+    const result: StreamResult = { text: "", stopReason: null };
+
+    for ( const line of body.split( "\n" ) )
+    {
+        if ( !line.startsWith( "data:" ) ) continue;
+
+        const event = JSON.parse( line.slice( "data:".length ) ) as StreamEvent;
+
+        if ( event.type === "error" )
+        {
+            const status = STREAM_ERROR_STATUS[ event.error?.type ?? "" ] ?? 500;
+            throw new AiError( codeForStatus( status ), status );
+        }
+
+        if ( event.delta?.type === "text_delta" ) result.text += event.delta.text ?? "";
+        if ( event.type === "message_delta" ) result.stopReason = event.delta?.stop_reason ?? result.stopReason;
+    }
+
+    return result;
+};
 
 /**
  * Generates a complete, ephemeral interactive story by calling the Anthropic
@@ -210,6 +265,7 @@ export const generateStory = async ( params: AiGenerationParams, settings: AiSet
             },
             body: JSON.stringify( {
                 model: settings.model,
+                stream: true,
                 max_tokens: MAX_TOKENS,
                 system: buildSystemPrompt(),
                 messages: [ { role: "user", content: buildUserPrompt( params ) } ]
@@ -226,10 +282,21 @@ export const generateStory = async ( params: AiGenerationParams, settings: AiSet
         throw new AiError( codeForStatus( response.status ), response.status );
     }
 
-    const payload = ( await response.json() ) as MessagesResponse;
-    const textBlock = payload.content?.find( ( block ) => block.type === "text" );
-    const text = textBlock?.text ?? "";
+    let body: string;
 
+    try
+    {
+        body = await response.text();
+    }
+    catch
+    {
+        throw new AiError( "network" );
+    }
+
+    const { text, stopReason } = readStream( body );
+
+    if ( stopReason === "refusal" ) throw new AiError( "refusal" );
+    if ( stopReason === "max_tokens" ) throw new AiError( "truncated" );
     if ( text.trim() === "" ) throw new AiError( "empty_response" );
 
     const parsed = parseStoryJson( text );

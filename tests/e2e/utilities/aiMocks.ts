@@ -55,6 +55,37 @@ export const mockModelsRefused = async ( page: Page ): Promise<void> =>
 };
 
 /**
+ * Stubs the Anthropic Messages API with a stream that sends the given text in
+ * two deltas, after a thinking block and a ping, then stops for the given
+ * reason.
+ *
+ * @param page - The page whose requests should be intercepted.
+ * @param text - The text the model is said to have written.
+ * @param stopReason - The stop reason closing the stream.
+ * @author Claude
+ */
+export const mockGenerationStream = async ( page: Page, text: string, stopReason: string ): Promise<void> =>
+{
+    const middle = Math.floor( text.length / 2 );
+    const events = [
+        { type: "message_start", message: { content: [] } },
+        { type: "content_block_start", index: 0, content_block: { type: "thinking", thinking: "" } },
+        { type: "content_block_stop", index: 0 },
+        { type: "ping" },
+        { type: "content_block_start", index: 1, content_block: { type: "text", text: "" } },
+        { type: "content_block_delta", index: 1, delta: { type: "text_delta", text: text.slice( 0, middle ) } },
+        { type: "content_block_delta", index: 1, delta: { type: "text_delta", text: text.slice( middle ) } },
+        { type: "content_block_stop", index: 1 },
+        { type: "message_delta", delta: { stop_reason: stopReason } },
+        { type: "message_stop" }
+    ];
+
+    const body = events.map( ( event ) => `event: ${ event.type }\ndata: ${ JSON.stringify( event ) }\n\n` ).join( "" );
+
+    await page.route( MESSAGES_URL, ( route ) => route.fulfill( { status: 200, contentType: "text/event-stream", body } ) );
+};
+
+/**
  * Stubs the Anthropic Messages API so generation returns {@link MOCK_STORY}.
  *
  * @param page - The page whose requests should be intercepted.
@@ -62,12 +93,7 @@ export const mockModelsRefused = async ( page: Page ): Promise<void> =>
  */
 export const mockGenerationSuccess = async ( page: Page ): Promise<void> =>
 {
-    await page.route( MESSAGES_URL, ( route ) =>
-        route.fulfill( {
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify( { content: [ { type: "text", text: JSON.stringify( MOCK_STORY ) } ] } )
-        } ) );
+    await mockGenerationStream( page, JSON.stringify( MOCK_STORY ), "end_turn" );
 };
 
 /**

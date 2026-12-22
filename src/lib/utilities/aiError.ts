@@ -48,6 +48,8 @@ export const aiErrorMessage = ( error: unknown ): string =>
         case "no_scenes": return m.ai_err_no_scenes();
         case "no_scene_ids": return m.ai_err_no_scene_ids();
         case "no_ending": return m.ai_err_no_ending();
+        case "refusal": return m.ai_err_refusal();
+        case "truncated": return m.ai_err_truncated();
         default: return m.ai_err_unknown();
     }
 };

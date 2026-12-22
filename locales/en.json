@@ -51,6 +51,8 @@
 	"ai_err_no_scenes": "The generated story contains no scenes.",
 	"ai_err_not_object": "The AI response is not a valid story.",
 	"ai_err_rate_limit": "Rate limit reached. Try again in a moment.",
+	"ai_err_refusal": "Anthropic's safety filter stopped this story. Change the premise and retry.",
+	"ai_err_truncated": "The story was too long and got cut off. Ask for fewer scenes and retry.",
 	"ai_err_unknown": "Generation failed. Please try again.",
 	"ai_error_label": "ERROR",
 	"ai_generate": "Generate story",

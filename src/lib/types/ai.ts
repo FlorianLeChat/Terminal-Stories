@@ -40,4 +40,4 @@ export type AiStatus = "idle" | "generating" | "error";
  * Machine-readable AI failure reasons. Services throw these codes (never
  * localized text); the UI maps them to translatable Paraglide messages.
  */
-export type AiErrorCode = "network" | "auth" | "rate_limit" | "bad_request" | "api" | "empty_response" | "no_json" | "invalid_json" | "not_object" | "no_scenes" | "no_scene_ids" | "no_ending" | "unknown";
+export type AiErrorCode = "network" | "auth" | "rate_limit" | "bad_request" | "api" | "empty_response" | "no_json" | "invalid_json" | "not_object" | "no_scenes" | "no_scene_ids" | "no_ending" | "refusal" | "truncated" | "unknown";
