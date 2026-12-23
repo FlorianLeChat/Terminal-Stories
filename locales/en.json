@@ -46,7 +46,6 @@
 	"ai_err_invalid_json": "The JSON returned by the AI is invalid.",
 	"ai_err_network": "Unable to reach the API. Check your connection.",
 	"ai_err_no_ending": "The generated story has no reachable ending.",
-	"ai_err_no_json": "The AI did not return usable JSON.",
 	"ai_err_no_scene_ids": "The generated scenes have no identifiers.",
 	"ai_err_no_scenes": "The generated story contains no scenes.",
 	"ai_err_not_object": "The AI response is not a valid story.",

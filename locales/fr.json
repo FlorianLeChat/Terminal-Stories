@@ -46,7 +46,6 @@
 	"ai_err_invalid_json": "Le JSON renvoyé par l'IA est invalide.",
 	"ai_err_network": "Impossible de contacter l'API. Vérifiez votre connexion.",
 	"ai_err_no_ending": "L'histoire générée n'a aucune fin atteignable.",
-	"ai_err_no_json": "L'IA n'a pas renvoyé de JSON exploitable.",
 	"ai_err_no_scene_ids": "Les scènes générées sont dépourvues d'identifiant.",
 	"ai_err_no_scenes": "L'histoire générée ne contient aucune scène.",
 	"ai_err_not_object": "La réponse de l'IA n'est pas une histoire valide.",

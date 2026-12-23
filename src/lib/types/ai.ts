@@ -1,8 +1,8 @@
 /** Claude models the user can pick for client-side story generation. */
-export type AiModel = "claude-haiku-4-5" | "claude-sonnet-4-6" | "claude-opus-4-8";
+export type AiModel = "claude-haiku-5-5" | "claude-sonnet-5-6" | "claude-opus-5-6";
 
 /** The default model preference stored before the live list is fetched. */
-export const DEFAULT_AI_MODEL: AiModel = "claude-sonnet-4-6";
+export const DEFAULT_AI_MODEL: AiModel = "claude-sonnet-5-6";
 
 /**
  * Persisted, user-provided settings for the AI feature. The API key never
@@ -40,4 +40,4 @@ export type AiStatus = "idle" | "generating" | "error";
  * Machine-readable AI failure reasons. Services throw these codes (never
  * localized text); the UI maps them to translatable Paraglide messages.
  */
-export type AiErrorCode = "network" | "auth" | "rate_limit" | "bad_request" | "api" | "empty_response" | "no_json" | "invalid_json" | "not_object" | "no_scenes" | "no_scene_ids" | "no_ending" | "refusal" | "truncated" | "unknown";
+export type AiErrorCode = "network" | "auth" | "rate_limit" | "bad_request" | "api" | "empty_response" | "invalid_json" | "not_object" | "no_scenes" | "no_scene_ids" | "no_ending" | "refusal" | "truncated" | "unknown";

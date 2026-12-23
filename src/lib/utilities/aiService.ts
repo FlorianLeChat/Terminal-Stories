@@ -29,6 +29,82 @@ const STREAM_ERROR_STATUS: Record<string, number> = {
 };
 
 /**
+ * JSON Schema the API holds the story to (structured outputs). The meaning of
+ * each field and the rules of the scene graph stay in the system prompt.
+ *
+ * @author Claude
+ */
+const STORY_SCHEMA = {
+    type: "object",
+    additionalProperties: false,
+    required: [ "title", "genre", "language", "universe", "description", "characters", "startScene", "scenes" ],
+    properties: {
+        title: { type: "string" },
+        genre: { type: "string" },
+        language: { type: "string" },
+        universe: { type: "string" },
+        description: { type: "string" },
+        characters: {
+            type: "array",
+            items: {
+                type: "object",
+                additionalProperties: false,
+                required: [ "id", "name", "role" ],
+                properties: {
+                    id: { type: "string" },
+                    name: { type: "string" },
+                    role: { type: "string", enum: [ "protagonist", "antagonist", "ally", "npc", "narrator" ] }
+                }
+            }
+        },
+        startScene: { type: "string" },
+        scenes: {
+            type: "array",
+            items: {
+                type: "object",
+                additionalProperties: false,
+                required: [ "id", "text", "choices" ],
+                properties: {
+                    id: { type: "string" },
+                    speaker: { type: "string" },
+                    text: {
+                        type: "array",
+                        items: {
+                            anyOf: [
+                                { type: "string" },
+                                {
+                                    type: "object",
+                                    additionalProperties: false,
+                                    required: [ "speaker", "text" ],
+                                    properties: { speaker: { type: "string" }, text: { type: "string" } }
+                                }
+                            ]
+                        }
+                    },
+                    isEnding: { type: "boolean" },
+                    endingType: { type: "string", enum: [ "good", "bad", "neutral" ] },
+                    choices: {
+                        type: "array",
+                        items: {
+                            type: "object",
+                            additionalProperties: false,
+                            required: [ "id", "text", "action", "consequence", "nextScene" ],
+                            properties: {
+                                id: { type: "string" },
+                                text: { type: "string" },
+                                action: { type: "string" },
+                                consequence: { type: "string" },
+                                nextScene: { type: "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+};
+
+/**
  * Builds the system prompt describing the exact story schema the model must
  * produce. The graph is requested with scenes as an array (more reliable to
  * generate than a keyed map); {@link normalizeGeneratedStory} converts it.
@@ -40,9 +116,8 @@ const buildSystemPrompt = (): string =>
 {
     return [
         "You generate self-contained, branching interactive fiction for a terminal-style reader.",
-        "Return ONLY a single JSON object — no markdown, no code fences, no commentary before or after.",
         "",
-        "The JSON object must match this shape exactly:",
+        "The story is a JSON object of this shape:",
         "{",
         "  \"title\": string,",
         "  \"genre\": string,",
@@ -99,8 +174,8 @@ const buildUserPrompt = ( params: AiGenerationParams ): string =>
 };
 
 /**
- * Extracts the JSON object from the model's text output, tolerating stray
- * prose or code fences by slicing between the first `{` and the last `}`.
+ * Parses the story from the model's text output, which {@link STORY_SCHEMA}
+ * holds to a single JSON object.
  *
  * @param text - The raw text returned by the model.
  * @returns The parsed JSON value.
@@ -108,17 +183,9 @@ const buildUserPrompt = ( params: AiGenerationParams ): string =>
  */
 const parseStoryJson = ( text: string ): unknown =>
 {
-    const start = text.indexOf( "{" );
-    const end = text.lastIndexOf( "}" );
-
-    const hasObject = start !== -1 && end > start;
-    if ( !hasObject ) throw new AiError( "no_json" );
-
-    const candidate = text.slice( start, end + 1 );
-
     try
     {
-        return JSON.parse( candidate );
+        return JSON.parse( text );
     }
     catch
     {
@@ -267,6 +334,7 @@ export const generateStory = async ( params: AiGenerationParams, settings: AiSet
                 model: settings.model,
                 stream: true,
                 max_tokens: MAX_TOKENS,
+                output_config: { format: { type: "json_schema", schema: STORY_SCHEMA } },
                 system: buildSystemPrompt(),
                 messages: [ { role: "user", content: buildUserPrompt( params ) } ]
             } )
@@ -297,6 +365,7 @@ export const generateStory = async ( params: AiGenerationParams, settings: AiSet
 
     if ( stopReason === "refusal" ) throw new AiError( "refusal" );
     if ( stopReason === "max_tokens" ) throw new AiError( "truncated" );
+    if ( stopReason === "schema_enforcement_failed" ) throw new AiError( "invalid_json" );
     if ( text.trim() === "" ) throw new AiError( "empty_response" );
 
     const parsed = parseStoryJson( text );

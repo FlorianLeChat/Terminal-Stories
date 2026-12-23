@@ -74,8 +74,8 @@ the same commit as any change to the product (views, user journeys, audience, to
 
 ## Legacy store
 
-`src/lib/stores/terminal.ts` is a store, against the shared Svelte rules: it is legacy to migrate to a `$state`
-class. Do not add another store or copy its pattern.
+The modules of `src/lib/stores/` (`terminal.ts`, `display.ts`, `sound.ts`) are stores, against the shared Svelte
+rules: they are legacy to migrate to `$state` classes. Do not add another store or copy their pattern.
 
 ## Structure
 

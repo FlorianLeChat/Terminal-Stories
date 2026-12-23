@@ -42,7 +42,6 @@ export const aiErrorMessage = ( error: unknown ): string =>
         case "bad_request": return m.ai_err_bad_request();
         case "api": return m.ai_err_api( { status: error.status ?? 0 } );
         case "empty_response": return m.ai_err_empty();
-        case "no_json": return m.ai_err_no_json();
         case "invalid_json": return m.ai_err_invalid_json();
         case "not_object": return m.ai_err_not_object();
         case "no_scenes": return m.ai_err_no_scenes();
