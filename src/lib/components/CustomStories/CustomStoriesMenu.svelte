@@ -222,8 +222,8 @@
     {:else}
         <ol class="border border-terminal-dim rounded px-2 py-1 mb-2">
             {#each records as record, i ( record.story.id )}
-                {@const origin = forkOriginTitle( record )}
-                {@const isSelected = i === selectedIndex}
+                {const origin = $derived( forkOriginTitle( record ) );}
+                {const isSelected = $derived( i === selectedIndex );}
 
                 <li class={i < records.length - 1 ? "border-b border-terminal-dim/20" : ""}>
                     <article

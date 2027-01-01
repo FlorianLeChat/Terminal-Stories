@@ -456,7 +456,7 @@
                     {#each issues as issue, i ( i )}
                         <li class="text-terminal-amber text-sm">
                             {#if issue.sceneId}
-                                {@const sceneId = issue.sceneId}
+                                {const sceneId = $derived( issue.sceneId );}
 
                                 <button type="button" class="min-h-6 text-left underline underline-offset-2 hover:text-terminal-white" onclick={() => goToIssue( sceneId )}>
                                     · {issue.text}

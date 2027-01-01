@@ -73,7 +73,7 @@
 
     <ol class="border border-terminal-dim rounded px-2 py-1 mb-2">
         {#each achievements as achievement, i ( achievement.id )}
-            {@const view = present( achievement.id, achievement.name(), achievement.description(), achievement.hidden === true )}
+            {const view = $derived( present( achievement.id, achievement.name(), achievement.description(), achievement.hidden === true ) );}
 
             <li>
                 <article class="flex items-center gap-3 px-3 py-3">

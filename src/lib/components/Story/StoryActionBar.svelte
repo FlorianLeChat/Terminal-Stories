@@ -130,9 +130,9 @@
 </script>
 
 {#snippet action( label: string, onclick: () => void, shortcut: Shortcut, primary: boolean = false, id: string = "" )}
-    {@const variant = primary
+    {const variant = $derived( primary
         ? "border-terminal-green bg-terminal-green/15 text-terminal-white hover:bg-terminal-green/25"
-        : "border-terminal-dim/40 text-terminal-dim hover:text-terminal-white hover:border-terminal-dim active:bg-terminal-green/15 active:text-terminal-white"}
+        : "border-terminal-dim/40 text-terminal-dim hover:text-terminal-white hover:border-terminal-dim active:bg-terminal-green/15 active:text-terminal-white" );}
 
     <button
         type="button"

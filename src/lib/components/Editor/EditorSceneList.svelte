@@ -27,10 +27,10 @@
 
     <ul class="space-y-0.5 max-h-64 overflow-y-auto">
         {#each draft.scenes as scene ( scene.id )}
-            {@const isSelected = scene.id === selectedSceneId}
-            {@const isStart = scene.id === draft.startScene}
-            {@const isEnding = scene.isEnding === true || scene.choices.length === 0}
-            {@const isOrphan = !reachableIds.has( scene.id )}
+            {const isSelected = $derived( scene.id === selectedSceneId );}
+            {const isStart = $derived( scene.id === draft.startScene );}
+            {const isEnding = $derived( scene.isEnding === true || scene.choices.length === 0 );}
+            {const isOrphan = $derived( !reachableIds.has( scene.id ) );}
 
             <li>
                 <button

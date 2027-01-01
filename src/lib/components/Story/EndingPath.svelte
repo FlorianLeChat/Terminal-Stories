@@ -64,7 +64,7 @@
 
                 <ul class="min-w-0">
                     {#each step.choices as choice, choiceIndex ( choiceIndex )}
-                        {@const isSpokenBranch = choice.isPicked || choice.leadsToUnfoundEnding}
+                        {const isSpokenBranch = $derived( choice.isPicked || choice.leadsToUnfoundEnding );}
 
                         <li class={choice.isPicked ? "text-terminal-white" : "text-terminal-dim"} aria-hidden={isSpokenBranch ? undefined : "true"}>
                             <span class="inline-block w-[2ch]" aria-hidden="true">{choice.isPicked ? "▸" : choice.leadsToUnfoundEnding ? "✧" : ""}</span>

@@ -99,7 +99,7 @@
 
             <ul class="flex flex-col gap-1">
                 {#each entry.related as relatedId ( relatedId )}
-                    {@const related = getEntry( relatedId )}
+                    {const related = $derived( getEntry( relatedId ) );}
 
                     {#if related}
                         <li>

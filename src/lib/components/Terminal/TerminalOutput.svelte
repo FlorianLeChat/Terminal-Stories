@@ -546,13 +546,13 @@
 >
     {#each blocks as block ( block.key )}
         {#if block.kind === "choices"}
-            {@const isLive = block.key === liveChoicesKey}
-            {@const pickedIndex = chosenIndexByBlock[ block.key ]}
+            {const isLive = $derived( block.key === liveChoicesKey );}
+            {const pickedIndex = $derived( chosenIndexByBlock[ block.key ] );}
 
             <ol class="my-1">
                 {#each block.lines as line, index ( line.id )}
-                    {@const state = choiceState( line, isLive, pickedIndex )}
-                    {@const stateLabel = state === "chosen" ? m.choice_state_chosen( {}, { locale } ) : state === "discarded" ? m.choice_state_discarded( {}, { locale } ) : ""}
+                    {const state = $derived( choiceState( line, isLive, pickedIndex ) );}
+                    {const stateLabel = $derived( state === "chosen" ? m.choice_state_chosen( {}, { locale } ) : state === "discarded" ? m.choice_state_discarded( {}, { locale } ) : "" );}
 
                     <li class="wrap-break-word {typedIds.has( line.id ) ? "" : "animate-fadein"}">
                         <button
@@ -572,7 +572,7 @@
                 {/each}
             </ol>
         {:else}
-            {@const line = block.line}
+            {const line = $derived( block.line );}
 
             {#if line.type === "image" && line.imageSrc}
                 <figure class="my-3 border border-terminal-dim/30 rounded overflow-hidden max-w-xl animate-fadein">
