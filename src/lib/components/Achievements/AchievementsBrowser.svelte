@@ -88,7 +88,7 @@
                                 height="24"
                                 class="w-6 h-6 {view.isUnlocked ? "" : "grayscale"}"
                                 style="image-rendering: pixelated"
-                                use:hideOnError
+                                {@attach hideOnError}
                             />
                         {/if}
                     </figure>

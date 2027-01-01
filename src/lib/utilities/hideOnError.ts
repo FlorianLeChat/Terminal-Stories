@@ -1,14 +1,14 @@
-import type { Action } from "svelte/action";
+import type { Attachment } from "svelte/attachments";
 
 /**
- * Svelte action that hides an `<img>` whose source fails to load, so a missing
+ * Svelte attachment that hides an `<img>` whose source fails to load, so a missing
  * icon leaves a clean gap instead of the browser's broken-image glyph.
  *
  * @param node - The image element to guard.
- * @returns The action teardown removing the listener.
+ * @returns The teardown removing the listener.
  * @author Claude
  */
-export const hideOnError: Action<HTMLImageElement> = ( node ) =>
+export const hideOnError: Attachment<HTMLImageElement> = ( node ) =>
 {
     const hide = () =>
     {
@@ -17,10 +17,8 @@ export const hideOnError: Action<HTMLImageElement> = ( node ) =>
 
     node.addEventListener( "error", hide );
 
-    return {
-        destroy: () =>
-        {
-            node.removeEventListener( "error", hide );
-        }
+    return () =>
+    {
+        node.removeEventListener( "error", hide );
     };
 };
